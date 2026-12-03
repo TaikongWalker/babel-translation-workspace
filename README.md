@@ -2,8 +2,6 @@
 
 > **已合并到 [`translation-toolkit`](https://github.com/TaikongWalker/translation-toolkit) v0.9.0。**
 > 本仓库归档，不再更新。看板与启动器已并入主仓库；需要完整版或轻量版请从主仓库 Release 下载。
->
-> **项目导航**：[翻译工具链](https://taikongwalker.github.io/translation-toolkit/) · [DSH 插件](https://taikongwalker.github.io/dsh-babel-notes/) · [工作区归档](https://github.com/TaikongWalker/babel-translation-workspace)（本站）
 
 面向书籍与长文的英译中工作区：Markdown 管理原文，LaTeX（XeLaTeX）排版，术语表与脚本保证一致性，附带一个本地进度/成本看板。
 
