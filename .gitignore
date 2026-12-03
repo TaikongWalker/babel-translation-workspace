@@ -1,0 +1,44 @@
+# 构建产物
+projects/*/build/
+projects/*/dist/
+templates/*/build/
+templates/*/dist/
+__pycache__/
+*.pyc
+
+# LaTeX 中间文件
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.bbl
+*.blg
+
+# 临时文件
+.tmp/
+_preview*.png
+_*.png
+_inspect.txt
+_fonttest.*
+_latexmk_out.txt
+_build*.txt
+_build_err.txt
+_review*_build.txt
+_terms_*.txt
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 本地数据与原始书档
+dashboard/data.json
+dashboard/pricing.json
+inbox/
+deliverables/

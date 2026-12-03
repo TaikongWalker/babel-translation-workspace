@@ -1,0 +1,475 @@
+<title>巴别记标志</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap">
+<style>
+  /* Design plan: constructivist brand sheet; Babylonian brick + lapis; a ziggurat built from lines of text, with the top line sliding out. */
+  :root {
+    --bg: #F2EDE3;
+    --fg: #171512;
+    --muted: #6E6558;
+    --rule: #D6C9B6;
+    --panel: #EAE3D6;
+    --accent: #B8442C;
+    --lapis: #275D8C;
+    --sand: #D6C9B6;
+    --mark-tile: #171512;
+    --mark-bar: #F2EDE3;
+    --mark-accent: #B8442C;
+    --mark-spine: #5B8FB9;
+    --display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --sans: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: "IBM Plex Mono", "Consolas", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121110;
+      --fg: #EFE8DC;
+      --muted: #A79C8C;
+      --rule: #3A342D;
+      --panel: #1A1815;
+      --accent: #D4654C;
+      --lapis: #7FB0D4;
+      --sand: #3A342D;
+      --mark-tile: #1C1A17;
+      --mark-bar: #EFE8DC;
+      --mark-accent: #D4654C;
+      --mark-spine: #7FB0D4;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121110;
+    --fg: #EFE8DC;
+    --muted: #A79C8C;
+    --rule: #3A342D;
+    --panel: #1A1815;
+    --accent: #D4654C;
+    --lapis: #7FB0D4;
+    --sand: #3A342D;
+    --mark-tile: #1C1A17;
+    --mark-bar: #EFE8DC;
+    --mark-accent: #D4654C;
+    --mark-spine: #7FB0D4;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-block: 18px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+  .top-inner strong { color: var(--fg); font-weight: 500; letter-spacing: .18em; }
+  .hero {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: end;
+    padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-mark { display: flex; align-items: flex-end; }
+  .mark { display: block; width: 100%; height: auto; }
+  .mark--hero { max-width: 340px; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(64px, 10vw, 132px);
+    line-height: .92;
+    letter-spacing: .08em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .en-name {
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 28px;
+  }
+  .tagline {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.6;
+    letter-spacing: .04em;
+    margin: 0 0 20px;
+    max-width: 22em;
+  }
+  .intro {
+    color: var(--muted);
+    max-width: 36em;
+    margin: 0;
+  }
+  section { padding-block: clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-no {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--accent);
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 38px);
+    letter-spacing: .06em;
+    margin: 0;
+  }
+  .section-note { color: var(--muted); max-width: 42em; margin: 0 0 32px; }
+  .concept {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .concept-item { border-top: 2px solid var(--fg); padding-top: 18px; }
+  .concept-item .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .concept-item h3 {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 600;
+    margin: 10px 0 12px;
+    letter-spacing: .08em;
+  }
+  .concept-item p { margin: 0; color: var(--muted); font-size: 15px; }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .specimen {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: clamp(20px, 4vw, 44px);
+    min-width: 0;
+  }
+  .specimen--wide { grid-column: 1 / -1; }
+  .specimen-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .lockup .mark { width: 92px; flex: 0 0 auto; }
+  .lockup-cn {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+  .lockup-en {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .lockup--stack { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .lockup--stack .mark { width: 88px; }
+  .lockup--stack .lockup-cn { font-size: 34px; }
+  .mono-grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .mono-grid .mark { width: 88px; }
+  .mono-grid .lockup-cn { font-size: 34px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .swatch { min-width: 0; }
+  .chip { aspect-ratio: 1 / 1; border: 1px solid var(--rule); }
+  .swatch-name { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); margin-top: 10px; text-transform: uppercase; }
+  .swatch-hex { font-family: var(--mono); font-size: 11px; color: var(--fg); }
+  .type-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding-block: 20px; border-top: 1px solid var(--rule); }
+  .type-row:first-child { border-top: 0; }
+  .type-label { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .type-cn { font-family: var(--display); font-size: 32px; font-weight: 600; letter-spacing: .08em; }
+  .type-en { font-family: var(--mono); font-size: 20px; letter-spacing: .18em; }
+  .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .app { min-width: 0; }
+  .app-box {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 20px;
+  }
+  .avatar { width: 128px; }
+  .seal {
+    width: 148px;
+    height: 148px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+  }
+  .seal .mark { width: 104px; }
+  .spine {
+    width: 92px;
+    height: 190px;
+    background: var(--fg);
+    color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .spine .mark { width: 36px; }
+  .spine span {
+    writing-mode: vertical-rl;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: .16em;
+  }
+  .app-caption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .note {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .note strong { color: var(--fg); font-weight: 500; }
+  footer {
+    padding-block: 40px 56px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: .08em;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .mark--hero { max-width: 260px; }
+    .concept { grid-template-columns: 1fr; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .specimen--wide { grid-column: auto; }
+    .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .type-row { grid-template-columns: 1fr; gap: 8px; }
+    .apps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .lockup { gap: 16px; }
+    .lockup .mark { width: 64px; }
+    .lockup-cn { font-size: 30px; }
+    .top-inner { letter-spacing: .06em; font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 480 480">
+    <rect width="480" height="480" fill="var(--mark-tile)"/>
+    <rect x="234" y="118" width="12" height="270" fill="var(--mark-spine)"/>
+    <g fill="var(--mark-bar)">
+      <rect x="90" y="330" width="300" height="28"/>
+      <rect x="110" y="286" width="260" height="28"/>
+      <rect x="130" y="242" width="220" height="28"/>
+      <rect x="150" y="198" width="180" height="28"/>
+    </g>
+    <rect x="206" y="154" width="140" height="28" fill="var(--mark-accent)"/>
+    <rect x="370" y="154" width="28" height="28" fill="var(--mark-accent)"/>
+    <rect x="90" y="378" width="300" height="8" fill="var(--mark-bar)"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="top-inner">
+    <div><strong>巴别记</strong> &nbsp; BABEL NOTES</div>
+    <div>视觉识别 / 2026</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-mark">
+      <svg class="mark mark--hero" viewBox="0 0 480 480" role="img" aria-label="巴别记标志：五层文字砖构成的塔，顶层一块向右滑出">
+        <use href="#mark"/>
+      </svg>
+    </div>
+    <div>
+      <p class="kicker">翻译组视觉识别</p>
+      <h1>巴别记</h1>
+      <p class="en-name">Babel Notes</p>
+      <p class="tagline">在语言分裂处，<br>开始翻译。</p>
+      <p class="intro">标志把“塔”与“记”压缩成一个几何动作：一行文字从塔身滑出。它既承认巴别之后的语言分裂，也把翻译理解为持续发生的迁移与记录。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">01</span><h2>标志释义</h2></div>
+    <div class="concept">
+      <div class="concept-item">
+        <span class="tag">Tower</span>
+        <h3>塔</h3>
+        <p>五层砖块取自巴别塔的阶梯轮廓。每一层同时是一行文字，塔身由句子垒成。</p>
+      </div>
+      <div class="concept-item">
+        <span class="tag">Line</span>
+        <h3>行</h3>
+        <p>横向砖块保留文本的节奏；砖缝让“行”既可读作句子，也可读作砌筑的接缝。</p>
+      </div>
+      <div class="concept-item">
+        <span class="tag">Transfer</span>
+        <h3>移</h3>
+        <p>顶层一块向右滑出，脱离塔身。翻译不是复制，而是把意义移到另一种语言里。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">02</span><h2>标志系统</h2></div>
+    <div class="logo-grid">
+      <div class="specimen specimen--wide">
+        <div class="specimen-label">主标志 / 横式</div>
+        <div class="lockup">
+          <svg class="mark" viewBox="0 0 480 480" aria-hidden="true"><use href="#mark"/></svg>
+          <div>
+            <div class="lockup-cn">巴别记</div>
+            <div class="lockup-en">Babel Notes</div>
+          </div>
+        </div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">竖式</div>
+        <div class="lockup lockup--stack">
+          <svg class="mark" viewBox="0 0 480 480" aria-hidden="true"><use href="#mark"/></svg>
+          <div>
+            <div class="lockup-cn">巴别记</div>
+            <div class="lockup-en">Babel Notes</div>
+          </div>
+        </div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">单色版</div>
+        <div class="mono-grid">
+          <svg class="mark" viewBox="0 0 480 480" aria-hidden="true" style="--mark-tile: transparent; --mark-bar: var(--fg); --mark-accent: var(--fg); --mark-spine: var(--fg);"><use href="#mark"/></svg>
+          <div class="lockup-cn">巴别记</div>
+        </div>
+      </div>
+    </div>
+    <p class="section-note" style="margin: 24px 0 0;">最小使用尺寸：图标 20 px；四周留白不少于一块砖的高度。标志不得拉伸、倾斜，也不得改用规定色以外的颜色。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">03</span><h2>色彩</h2></div>
+    <p class="section-note">砖红来自巴比伦的陶砖，青金来自伊什塔尔门的釉面。两种颜色并置，既是遗址的颜色，也是被翻译过的颜色。</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#171512"></div><div class="swatch-name">墨 / Ink</div><div class="swatch-hex">#171512</div></div>
+      <div class="swatch"><div class="chip" style="background:#F2EDE3"></div><div class="swatch-name">骨 / Bone</div><div class="swatch-hex">#F2EDE3</div></div>
+      <div class="swatch"><div class="chip" style="background:#B8442C"></div><div class="swatch-name">砖红 / Brick</div><div class="swatch-hex">#B8442C</div></div>
+      <div class="swatch"><div class="chip" style="background:#275D8C"></div><div class="swatch-name">青金 / Lapis</div><div class="swatch-hex">#275D8C</div></div>
+      <div class="swatch"><div class="chip" style="background:#D6C9B6"></div><div class="swatch-name">砂 / Sand</div><div class="swatch-hex">#D6C9B6</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">04</span><h2>字体</h2></div>
+    <div class="type-row">
+      <div class="type-label">中文 / 标题</div>
+      <div class="type-cn">巴别记 · 思源宋体</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">西文 / 标签</div>
+      <div class="type-en">BABEL NOTES · IBM PLEX MONO</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">中文 / 正文</div>
+      <div style="font-family:var(--sans); font-size:18px; line-height:1.8;">塔没有建成，翻译仍在继续。五层砖，一行字，一次迁移。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">05</span><h2>应用</h2></div>
+    <div class="apps">
+      <div class="app">
+        <div class="app-box">
+          <svg class="mark avatar" viewBox="0 0 480 480" aria-hidden="true"><use href="#mark"/></svg>
+        </div>
+        <p class="app-caption">社媒头像 / 方形图标</p>
+      </div>
+      <div class="app">
+        <div class="app-box">
+          <div class="seal">
+            <svg class="mark" viewBox="0 0 480 480" aria-hidden="true" style="--mark-tile: transparent; --mark-bar: #F2EDE3; --mark-accent: #F2EDE3; --mark-spine: #F2EDE3;"><use href="#mark"/></svg>
+          </div>
+        </div>
+        <p class="app-caption">印章 / 单色反白</p>
+      </div>
+      <div class="app">
+        <div class="app-box">
+          <div class="spine">
+            <svg class="mark" viewBox="0 0 480 480" aria-hidden="true" style="--mark-tile: transparent; --mark-bar: var(--bg); --mark-accent: var(--bg); --mark-spine: var(--bg);"><use href="#mark"/></svg>
+            <span>巴别记</span>
+          </div>
+        </div>
+        <p class="app-caption">书脊 / 竖式</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-no">06</span><h2>命名备忘</h2></div>
+    <div class="note">
+      <strong>查重结果（2026-11-23）：</strong>未发现完全同名的翻译机构或已注册商标。中文检索主要命中索何夫的科幻小说《出巴别记》，英文有 Babels 翻译者网络、<em>Babel</em> 翻译期刊等近名对象。建议保留“巴别记”全称，英文使用 <strong>Babel Notes</strong>，并在公众号、域名与商标注册前做一次正式检索。
+    </div>
+  </section>
+
+  <footer>
+    <span>巴别记 · BABEL NOTES</span>
+    <span>标志方案 / 2026</span>
+  </footer>
+</main>
