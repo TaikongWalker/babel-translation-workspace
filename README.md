@@ -1,5 +1,8 @@
 # Babel Translation Workspace
 
+> **已合并到 [`translation-toolkit`](https://github.com/TaikongWalker/translation-toolkit) v0.9.0。**
+> 本仓库归档，不再更新。看板与启动器已并入主仓库；需要完整版或轻量版请从主仓库 Release 下载。
+
 面向书籍与长文的英译中工作区：Markdown 管理原文，LaTeX（XeLaTeX）排版，术语表与脚本保证一致性，附带一个本地进度/成本看板。
 
 > **内容边界**：本仓库只包含工具链、文档和空白项目模板，不附带任何书籍原文或译文。使用本工具翻译作品前，请自行确认拥有相应授权。
